@@ -14,6 +14,15 @@ Inspired by the pitch black of OLED themes and the meaningful, per-type coloring
 - Yellow `==highlight==`, blue text selection, dark code blocks one step above the canvas
 - Square corners and square icon strokes
 
+## Style Settings
+
+If you have the [Style Settings](https://github.com/community-archive/obsidian-style-settings) plugin installed, the theme exposes:
+
+- **Accent color** — links, tags, checkboxes, text selection and other interactive elements
+- **Highlight color** — `==highlighted==` text
+- **Callout background strength** — opacity of the colored callout wash
+- **Rounded corners** — toggle to soften the sharp OLED edges
+
 ## Installation
 
 1. Download `manifest.json` and `theme.css` from the latest [release](../../releases).
