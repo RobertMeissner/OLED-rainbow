@@ -32,9 +32,9 @@ settings:
         title: Callout background strength
         description: Opacity of the colored callout background wash
         type: variable-number-slider
-        default: 10
+        default: 25
         min: 0
-        max: 30
+        max: 50
         step: 1
         format: '%'
     -
@@ -188,8 +188,8 @@ svg * {
 
 /* Callouts: meaningful color per type, translucent wash on black */
 .callout {
-	background-color: rgb(var(--callout-color) / var(--oled-callout-opacity, 10%));
-	border: 1px solid rgb(var(--callout-color) / 35%);
+	background-color: rgb(var(--callout-color), var(--oled-callout-opacity, 25%));
+	border: 1px solid rgb(var(--callout-color), 40%);
 	border-left-width: 3px;
 }
 
