@@ -14,7 +14,7 @@ settings:
         description: Links, tags, checkboxes, text selection and other interactive elements
         type: variable-color
         format: hex
-        default: '#5ea9ff'
+        default: '#9bbfff'
     -
         id: oled-highlight
         title: Highlight color
@@ -58,45 +58,56 @@ settings:
 */
 
 body {
-	/* Surfaces: pitch black with subtle elevation steps */
-	--background-primary: #000;
-	--background-primary-alt: #050505;
-	--background-secondary: #0a0a0a;
-	--background-secondary-alt: #101010;
-	--background-modifier-border: #1f1f1f;
-	--background-modifier-border-hover: #333;
-	--background-modifier-border-focus: #444;
-	--background-modifier-hover: #101010;
-	--background-modifier-active-hover: #1a1a1a;
-	--background-modifier-ok: #12251a;
-	--background-modifier-error: #2a1215;
-	--background-modifier-form-field: #000;
-	--background-modifier-message: #0a0a0a;
-	--background-modifier-cover: rgb(0 0 0 / 65%);
+	/* Palette (Pure OLED Rainbow) */
+	--color-red: #ff929f;
+	--color-orange: #f5b780;
+	--color-yellow: #e8d58e;
+	--color-green: #9cd6ad;
+	--color-cyan: #8bd7df;
+	--color-blue: #9bbfff;
+	--color-purple: #c4afff;
+	--color-pink: #eeb0d5;
 
-	/* Text: high contrast, stepped down for hierarchy only */
-	--text-normal: #f5f5f5;
-	--text-muted: #a8a8a8;
-	--text-faint: #6b6b6b;
-	--text-error: #f87171;
-	--text-warning: #fbbf24;
-	--text-success: #4ade80;
+	/* Surfaces: true black everywhere; edges come from borders only (Pure OLED Rainbow) */
+	--background-primary: #000;
+	--background-primary-alt: #000;
+	--background-secondary: #000;
+	--background-secondary-alt: #000;
+	--background-modifier-form-field: #000;
+	--background-modifier-hover: #000;
+	--background-modifier-active-hover: #000;
+	--background-modifier-message: #000;
+	--background-modifier-cover: rgb(0 0 0 / 80%);
+	--background-modifier-border: #293344;
+	--background-modifier-border-hover: #53647c;
+	--background-modifier-border-focus: var(--color-blue);
+	--interactive-normal: #000;
+	--interactive-hover: #000;
+
+	/* Text (Pure OLED Rainbow) */
+	--text-normal: #e5eaf3;
+	--text-muted: #acb8cb;
+	--text-faint: #8494ab;
 	--text-on-accent: #000;
+	--text-error: var(--color-red);
+	--text-warning: var(--color-orange);
+	--text-success: var(--color-green);
+	--text-selection: #233a5c;
+	--caret-color: var(--color-blue);
 
 	/* One accent, used where interaction needs it */
-	--interactive-accent: var(--oled-accent, #5ea9ff);
-	--interactive-accent-hover: color-mix(in srgb, var(--oled-accent, #5ea9ff), #fff 25%);
-	--text-accent: color-mix(in srgb, var(--oled-accent, #5ea9ff), #fff 8%);
-	--text-accent-hover: color-mix(in srgb, var(--oled-accent, #5ea9ff), #fff 35%);
-	--text-selection: color-mix(in srgb, var(--oled-accent, #5ea9ff) 35%, transparent);
+	--interactive-accent: var(--oled-accent, #9bbfff);
+	--interactive-accent-hover: color-mix(in srgb, var(--oled-accent, #9bbfff), #fff 25%);
+	--text-accent: color-mix(in srgb, var(--oled-accent, #9bbfff), #fff 8%);
+	--text-accent-hover: color-mix(in srgb, var(--oled-accent, #9bbfff), #fff 35%);
 
-	/* Headings: the rainbow — one bright, high-contrast hue per level on black */
-	--h1-color: #ff6b6b;
-	--h2-color: #ffa94d;
-	--h3-color: #ffd43b;
-	--h4-color: #69db7c;
-	--h5-color: #4dabf7;
-	--h6-color: #da77f2;
+	/* Headings: rainbow, one hue per level (Pure OLED Rainbow) */
+	--h1-color: var(--color-blue);
+	--h2-color: var(--color-purple);
+	--h3-color: var(--color-cyan);
+	--h4-color: var(--color-green);
+	--h5-color: var(--color-orange);
+	--h6-color: var(--color-pink);
 	--h1-weight: 700;
 	--h2-weight: 700;
 	--h3-weight: 600;
@@ -105,58 +116,90 @@ body {
 	--h6-weight: 600;
 
 	/* Inline emphasis */
-	--bold-color: #fff;
+	--bold-color: var(--color-pink);
 	--bold-weight: 700;
-	--italic-color: #c9c9c9;
-	--strikethrough-color: #9d9d9d;
+	--italic-color: var(--color-orange);
+	--strikethrough-color: var(--text-muted);
 	--text-highlight-bg: color-mix(in srgb, var(--oled-highlight, #ffcd50) 28%, transparent);
 
-	/* Tags: accent-tinted, quiet */
-	--tag-color: var(--text-accent);
-	--tag-color-hover: var(--text-accent-hover);
-	--tag-background: color-mix(in srgb, var(--oled-accent, #5ea9ff) 12%, transparent);
-	--tag-background-hover: color-mix(in srgb, var(--oled-accent, #5ea9ff) 22%, transparent);
+	/* Tags: outlined on black (Pure OLED Rainbow) */
+	--tag-color: var(--color-purple);
+	--tag-color-hover: var(--color-pink);
+	--tag-background: #000;
+	--tag-background-hover: #000;
+	--tag-border-color: #293344;
+	--tag-border-color-hover: var(--color-purple);
+	--tag-border-width: 1px;
 	--tag-radius: 4px;
 	--tag-padding-x: 0.5em;
 	--tag-padding-y: 0.1em;
 
-	/* Code */
-	--code-background: #0d0d0d;
-	--code-normal: #e8c98a;
-	--code-comment: #636363;
-	--code-keyword: #ff7ab2;
-	--code-string: #a5e075;
-	--code-number: #f78c6c;
-	--code-constant: #f78c6c;
-	--code-function: #82aaff;
-	--code-tag: #f07178;
-	--code-property: #addb67;
-	--code-operator: #89ddff;
-	--code-punctuation: #89ddff;
-	--code-variable: #ececec;
-	--code-builtin: #ffcb6b;
-	--code-class: #ffcb6b;
+	/* Sidebar and chrome (Pure OLED Rainbow) */
+	--nav-item-color: var(--text-muted);
+	--nav-item-color-hover: var(--color-cyan);
+	--nav-item-color-active: var(--color-blue);
+	--nav-item-color-selected: var(--color-blue);
+	--nav-item-color-highlighted: var(--color-pink);
+	--nav-item-background-hover: #000;
+	--nav-item-background-active: #000;
+	--nav-item-background-selected: #000;
+	--nav-heading-color: var(--color-purple);
+	--nav-heading-color-hover: var(--color-cyan);
+	--nav-indentation-guide-color: #293344;
+	--ribbon-background: #000;
+	--ribbon-background-collapsed: #000;
+	--icon-color: var(--text-muted);
+	--icon-color-hover: var(--color-cyan);
+	--icon-color-active: var(--color-blue);
+	--divider-color: #293344;
+	--divider-color-hover: var(--color-blue);
+	--status-bar-background: #000;
+	--status-bar-border-color: #293344;
+	--status-bar-text-color: var(--text-muted);
+	--titlebar-background: #000;
+	--titlebar-text-color: var(--text-muted);
+	--tab-container-background: #000;
+	--tab-background-active: #000;
+	--tab-text-color: var(--color-purple);
+	--tab-text-color-active: var(--color-cyan);
+	--tab-divider-color: #293344;
+	--modal-background: #000;
+	--modal-border-color: #293344;
+	--menu-background: #000;
+	--prompt-background: #000;
+	--prompt-border-color: #293344;
+	--search-result-background: #000;
+	--code-background: #000;
+	--blockquote-border-color: var(--color-purple);
+	--table-border-color: #293344;
+	--table-header-color: var(--color-cyan);
+	--hr-color: #293344;
+	--indentation-guide-color: #293344;
+	--scrollbar-bg: #000;
+	--scrollbar-thumb-bg: #38465b;
+	--scrollbar-active-thumb-bg: #8494ab;
 
-	/* UI chrome */
-	--checkbox-color: var(--oled-accent, #5ea9ff);
-	--checkbox-border-color: #5f5f5f;
-	--checkbox-border-color-hover: #9d9d9d;
+	/* Code */
+	--code-normal: var(--text-normal);
+	--code-comment: var(--text-faint);
+	--code-keyword: var(--color-purple);
+	--code-string: var(--color-green);
+	--code-number: var(--color-orange);
+	--code-constant: var(--color-orange);
+	--code-function: var(--color-blue);
+	--code-tag: var(--color-pink);
+	--code-property: var(--color-cyan);
+	--code-operator: var(--color-cyan);
+	--code-punctuation: var(--text-muted);
+	--code-variable: var(--text-normal);
+	--code-builtin: var(--color-orange);
+
+	/* UI controls */
+	--checkbox-color: var(--color-blue);
+	--checkbox-border-color: var(--text-faint);
+	--checkbox-border-color-hover: var(--text-muted);
 	--checkbox-radius: 0px;
 	--radio-radius: 50%;
-	--scrollbar-thumb-bg: #2a2a2a;
-	--scrollbar-thumb-bg-hover: #3d3d3d;
-	--scrollbar-bg: transparent;
-	--ribbon-background: #000;
-	--titlebar-background: #000;
-	--titlebar-text-color: #ececec;
-	--modal-background: #000;
-	--modal-border-color: #262626;
-	--prompt-border-color: #2a2a2a;
-	--table-border-color: #262626;
-	--table-header-background: #0a0a0a;
-	--table-header-color: #fff;
-	--table-row-background: transparent;
-	--table-row-alt-background: #050505;
 
 	/* Sharp corners, kept from the template */
 	--radius-s: 0px;
@@ -192,34 +235,157 @@ svg * {
 	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
 }
 
-/* Callouts: meaningful color per type, translucent wash on black */
+/* Hovered/selected items get a fine edge on the equal black surfaces (Pure OLED Rainbow) */
+:is(
+	.nav-file-title:hover,
+	.nav-folder-title:hover,
+	.nav-file-title.is-active,
+	.suggestion-item.is-selected,
+	.menu-item.selected,
+	.menu-item:hover,
+	.vertical-tab-nav-item.is-active,
+	.workspace-tab-header.is-active
+) {
+	box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover);
+}
+
+/* Rainbow file tree (Pure OLED Rainbow): each folder gets a hue by sibling slot */
+body {
+	--rainbow-0: hsl(5deg 74% 67%);
+	--rainbow-1: hsl(192deg 74% 77%);
+	--rainbow-2: hsl(54deg 74% 67%);
+	--rainbow-3: hsl(280deg 74% 77%);
+	--rainbow-4: hsl(133deg 74% 67%);
+	--rainbow-5: hsl(333deg 74% 77%);
+	--rainbow-6: hsl(92deg 74% 67%);
+	--rainbow-7: hsl(236deg 74% 77%);
+	--rainbow-8: hsl(27deg 74% 67%);
+	--rainbow-9: hsl(169deg 74% 77%);
+	--rainbow-10: hsl(302deg 74% 67%);
+	--rainbow-11: hsl(73deg 74% 77%);
+	--rainbow-12: hsl(217deg 74% 67%);
+	--rainbow-13: hsl(352deg 74% 77%);
+	--rainbow-14: hsl(113deg 74% 67%);
+	--rainbow-15: hsl(260deg 74% 77%);
+	--rainbow-16: hsl(43deg 74% 67%);
+	--rainbow-17: hsl(150deg 74% 77%);
+	--rainbow-18: hsl(321deg 74% 67%);
+	--rainbow-19: hsl(202deg 74% 77%);
+}
+
+.nav-files-container { --rainbow-offset: 0; }
+
+.nav-folder {
+	--rainbow-slot: 0;
+	--rainbow-index: mod(calc(var(--rainbow-slot) + var(--rainbow-offset, 0)), 20);
+
+	container-name: rainbow-folder;
+}
+.nav-folder:nth-child(20n + 1 of .nav-folder) { --rainbow-slot: 0; }
+.nav-folder:nth-child(20n + 2 of .nav-folder) { --rainbow-slot: 1; }
+.nav-folder:nth-child(20n + 3 of .nav-folder) { --rainbow-slot: 2; }
+.nav-folder:nth-child(20n + 4 of .nav-folder) { --rainbow-slot: 3; }
+.nav-folder:nth-child(20n + 5 of .nav-folder) { --rainbow-slot: 4; }
+.nav-folder:nth-child(20n + 6 of .nav-folder) { --rainbow-slot: 5; }
+.nav-folder:nth-child(20n + 7 of .nav-folder) { --rainbow-slot: 6; }
+.nav-folder:nth-child(20n + 8 of .nav-folder) { --rainbow-slot: 7; }
+.nav-folder:nth-child(20n + 9 of .nav-folder) { --rainbow-slot: 8; }
+.nav-folder:nth-child(20n + 10 of .nav-folder) { --rainbow-slot: 9; }
+.nav-folder:nth-child(20n + 11 of .nav-folder) { --rainbow-slot: 10; }
+.nav-folder:nth-child(20n + 12 of .nav-folder) { --rainbow-slot: 11; }
+.nav-folder:nth-child(20n + 13 of .nav-folder) { --rainbow-slot: 12; }
+.nav-folder:nth-child(20n + 14 of .nav-folder) { --rainbow-slot: 13; }
+.nav-folder:nth-child(20n + 15 of .nav-folder) { --rainbow-slot: 14; }
+.nav-folder:nth-child(20n + 16 of .nav-folder) { --rainbow-slot: 15; }
+.nav-folder:nth-child(20n + 17 of .nav-folder) { --rainbow-slot: 16; }
+.nav-folder:nth-child(20n + 18 of .nav-folder) { --rainbow-slot: 17; }
+.nav-folder:nth-child(20n + 19 of .nav-folder) { --rainbow-slot: 18; }
+.nav-folder:nth-child(20n + 20 of .nav-folder) { --rainbow-slot: 19; }
+
+@property --rainbow-index {
+	syntax: "<integer>";
+	inherits: true;
+	initial-value: 0;
+}
+
+.nav-folder > .nav-folder-children {
+	--rainbow-offset: mod(calc(var(--rainbow-index) + 7), 20);
+}
+
+.nav-folder > .nav-folder-title {
+	--folder-accent: var(--color-blue);
+
+	color: var(--folder-accent);
+	border-inline-start: 2px solid var(--folder-accent);
+}
+
+.nav-folder-title .collapse-icon,
+.nav-folder-title .nav-folder-title-content {
+	color: var(--folder-accent);
+}
+
+@container rainbow-folder style(--rainbow-index: 0) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-0); } }
+
+@container rainbow-folder style(--rainbow-index: 1) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-1); } }
+
+@container rainbow-folder style(--rainbow-index: 2) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-2); } }
+
+@container rainbow-folder style(--rainbow-index: 3) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-3); } }
+
+@container rainbow-folder style(--rainbow-index: 4) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-4); } }
+
+@container rainbow-folder style(--rainbow-index: 5) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-5); } }
+
+@container rainbow-folder style(--rainbow-index: 6) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-6); } }
+
+@container rainbow-folder style(--rainbow-index: 7) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-7); } }
+
+@container rainbow-folder style(--rainbow-index: 8) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-8); } }
+
+@container rainbow-folder style(--rainbow-index: 9) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-9); } }
+
+@container rainbow-folder style(--rainbow-index: 10) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-10); } }
+
+@container rainbow-folder style(--rainbow-index: 11) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-11); } }
+
+@container rainbow-folder style(--rainbow-index: 12) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-12); } }
+
+@container rainbow-folder style(--rainbow-index: 13) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-13); } }
+
+@container rainbow-folder style(--rainbow-index: 14) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-14); } }
+
+@container rainbow-folder style(--rainbow-index: 15) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-15); } }
+
+@container rainbow-folder style(--rainbow-index: 16) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-16); } }
+
+@container rainbow-folder style(--rainbow-index: 17) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-17); } }
+
+@container rainbow-folder style(--rainbow-index: 18) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-18); } }
+
+@container rainbow-folder style(--rainbow-index: 19) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-19); } }
+
+/* Callouts: filled blocks with the Vanilla AMOLED (nord) colors */
 .callout {
 	background-color: rgb(var(--callout-color), var(--oled-callout-opacity, 40%));
-	border: 1px solid rgb(var(--callout-color), 40%);
+	border: 1px solid rgb(var(--callout-color), 45%);
 	border-left: 3px solid rgb(var(--callout-color));
 }
 
-.callout[data-callout="note"] { --callout-color: 96, 165, 250; }
-.callout[data-callout="abstract"], .callout[data-callout="summary"], .callout[data-callout="tldr"] { --callout-color: 34, 211, 238; }
-.callout[data-callout="info"] { --callout-color: 96, 165, 250; }
-.callout[data-callout="todo"] { --callout-color: 167, 139, 250; }
-.callout[data-callout="tip"], .callout[data-callout="hint"], .callout[data-callout="important"] { --callout-color: 52, 211, 153; }
-.callout[data-callout="success"], .callout[data-callout="check"], .callout[data-callout="done"] { --callout-color: 74, 222, 128; }
-.callout[data-callout="question"], .callout[data-callout="help"], .callout[data-callout="faq"] { --callout-color: 163, 230, 53; }
-.callout[data-callout="warning"], .callout[data-callout="caution"], .callout[data-callout="attention"] { --callout-color: 251, 191, 36; }
-.callout[data-callout="failure"], .callout[data-callout="fail"], .callout[data-callout="missing"] { --callout-color: 248, 113, 113; }
-.callout[data-callout="danger"], .callout[data-callout="error"] { --callout-color: 239, 68, 68; }
-.callout[data-callout="bug"] { --callout-color: 244, 114, 182; }
-.callout[data-callout="example"] { --callout-color: 192, 132, 252; }
-.callout[data-callout="quote"], .callout[data-callout="cite"] { --callout-color: 156, 163, 175; }
+.callout[data-callout="note"], .callout[data-callout="info"] { --callout-color: 129, 161, 193; }
+.callout[data-callout="abstract"], .callout[data-callout="summary"], .callout[data-callout="tldr"] { --callout-color: 143, 188, 187; }
+.callout[data-callout="todo"] { --callout-color: 180, 142, 173; }
+.callout[data-callout="tip"], .callout[data-callout="hint"], .callout[data-callout="important"] { --callout-color: 163, 190, 140; }
+.callout[data-callout="success"], .callout[data-callout="check"], .callout[data-callout="done"] { --callout-color: 163, 190, 140; }
+.callout[data-callout="question"], .callout[data-callout="help"], .callout[data-callout="faq"] { --callout-color: 143, 188, 187; }
+.callout[data-callout="warning"], .callout[data-callout="caution"], .callout[data-callout="attention"] { --callout-color: 235, 203, 139; }
+.callout[data-callout="failure"], .callout[data-callout="fail"], .callout[data-callout="missing"] { --callout-color: 191, 97, 106; }
+.callout[data-callout="danger"], .callout[data-callout="error"] { --callout-color: 191, 97, 106; }
+.callout[data-callout="bug"] { --callout-color: 191, 97, 106; }
+.callout[data-callout="example"] { --callout-color: 208, 135, 112; }
+.callout[data-callout="quote"], .callout[data-callout="cite"] { --callout-color: 102, 102, 102; }
 
 .callout-title {
 	font-weight: 600;
-}
-
-/* Code blocks sit one step above the black canvas */
-.markdown-preview-view pre {
-	background-color: var(--code-background);
 }
 
 /* Selection stays visible on black */
@@ -227,23 +393,9 @@ svg * {
 	background-color: var(--text-selection);
 }
 
-.workspace-tab-header.is-active {
-	background-color: var(--background-secondary);
-	color: var(--text-normal);
-}
-
 /* Ribbon hidden unless enabled via Style Settings */
 body:not(.oled-show-ribbon) .workspace-ribbon {
 	display: none;
-}
-
-/* File tree: folders and their icons in accent, files in normal text */
-.nav-folder-title {
-	color: var(--text-accent);
-}
-
-.nav-file-title {
-	color: var(--text-normal);
 }
 
 /* Optional softening of the sharp edges via Style Settings toggle */
