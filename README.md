@@ -2,7 +2,9 @@
 
 A dark Obsidian theme built for OLED screens: a pitch-black canvas, high-contrast text, and color reserved for meaning — callouts, syntax, links, tags, and highlights. Everything else stays dark. Sharp, square corners throughout.
 
-Inspired by the pitch black of OLED themes and the meaningful, per-type coloring of vanilla AMOLED callout blocks.
+Inspired by
+- https://community.obsidian.md/themes/pure-oled-rainbow
+- https://community.obsidian.md/themes/vanilla-amoled-color
 
 ## Features
 
