@@ -29,12 +29,12 @@ settings:
         level: 2
     -
         id: oled-callout-opacity
-        title: Callout background strength
-        description: Opacity of the colored callout background wash
+        title: Callout fill strength
+        description: Fill opacity of the colored callout block (100% = solid)
         type: variable-number-slider
-        default: 10
+        default: 40
         min: 0
-        max: 30
+        max: 100
         step: 1
         format: '%'
     -
@@ -42,6 +42,12 @@ settings:
         title: Appearance
         type: heading
         level: 2
+    -
+        id: oled-show-ribbon
+        title: Show ribbon
+        description: Shows the left icon ribbon (hidden by default)
+        type: class-toggle
+        default: false
     -
         id: oled-rounded-corners
         title: Rounded corners
@@ -188,9 +194,9 @@ svg * {
 
 /* Callouts: meaningful color per type, translucent wash on black */
 .callout {
-	background-color: rgb(var(--callout-color) / var(--oled-callout-opacity, 10%));
-	border: 1px solid rgb(var(--callout-color) / 35%);
-	border-left-width: 3px;
+	background-color: rgb(var(--callout-color), var(--oled-callout-opacity, 40%));
+	border: 1px solid rgb(var(--callout-color), 40%);
+	border-left: 3px solid rgb(var(--callout-color));
 }
 
 .callout[data-callout="note"] { --callout-color: 96, 165, 250; }
@@ -223,6 +229,20 @@ svg * {
 
 .workspace-tab-header.is-active {
 	background-color: var(--background-secondary);
+	color: var(--text-normal);
+}
+
+/* Ribbon hidden unless enabled via Style Settings */
+body:not(.oled-show-ribbon) .workspace-ribbon {
+	display: none;
+}
+
+/* File tree: folders and their icons in accent, files in normal text */
+.nav-folder-title {
+	color: var(--text-accent);
+}
+
+.nav-file-title {
 	color: var(--text-normal);
 }
 

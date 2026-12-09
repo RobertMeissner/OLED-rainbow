@@ -10,7 +10,9 @@ Inspired by the pitch black of OLED themes and the meaningful, per-type coloring
 - Near-white body text with muted/faint steps for hierarchy only
 - Rainbow headings: one bright, high-contrast hue per heading level (H1 red → H6 purple) on black
 - A single blue accent for links, interactive elements, and tags
-- Callouts colored by meaning: blue notes, green tips/success, amber warnings, red danger/failure, etc., as a translucent wash with a colored edge on black
+- Callouts colored by meaning: blue notes, green tips/success, amber warnings, red danger/failure, etc., as a filled block (40% by default, adjustable up to solid)
+- File explorer folders in the accent color, files in normal text
+- Left ribbon hidden by default (toggleable via Style Settings)
 - Syntax highlighting with a restrained, readable palette on black
 - Yellow `==highlight==`, blue text selection, dark code blocks one step above the canvas
 - Square corners and square icon strokes
@@ -21,7 +23,8 @@ If you have the [Style Settings](https://github.com/community-archive/obsidian-s
 
 - **Accent color** — links, tags, checkboxes, text selection and other interactive elements
 - **Highlight color** — `==highlighted==` text
-- **Callout background strength** — opacity of the colored callout wash
+- **Callout fill strength** — fill opacity of the colored callout block (up to 100% solid)
+- **Show ribbon** — toggle to show the left icon ribbon (hidden by default)
 - **Rounded corners** — toggle to soften the sharp OLED edges
 
 ## Installation
