@@ -58,6 +58,15 @@ settings:
 */
 
 body {
+	/* Callout palette (Vanilla AMOLED, nord) */
+	--red_x: 191, 97, 106;
+	--orange_x: 208, 135, 112;
+	--yellow_x: 235, 203, 139;
+	--green_x: 163, 190, 140;
+	--purple_x: 180, 142, 173;
+	--frost0_x: 143, 188, 187;
+	--frost2_x: 129, 161, 193;
+
 	/* Palette (Pure OLED Rainbow) */
 	--color-red: #ff929f;
 	--color-orange: #f5b780;
@@ -371,18 +380,18 @@ body {
 	border-left: 3px solid rgb(var(--callout-color));
 }
 
-.callout[data-callout="note"], .callout[data-callout="info"] { --callout-color: 155, 191, 255; }
-.callout[data-callout="abstract"], .callout[data-callout="summary"], .callout[data-callout="tldr"] { --callout-color: 139, 215, 223; }
-.callout[data-callout="todo"] { --callout-color: 196, 175, 255; }
-.callout[data-callout="tip"], .callout[data-callout="hint"], .callout[data-callout="important"] { --callout-color: 105, 219, 124; }
-.callout[data-callout="success"], .callout[data-callout="check"], .callout[data-callout="done"] { --callout-color: 105, 219, 124; }
-.callout[data-callout="question"], .callout[data-callout="help"], .callout[data-callout="faq"] { --callout-color: 163, 230, 53; }
-.callout[data-callout="warning"], .callout[data-callout="caution"], .callout[data-callout="attention"] { --callout-color: 255, 212, 59; }
-.callout[data-callout="failure"], .callout[data-callout="fail"], .callout[data-callout="missing"] { --callout-color: 255, 146, 159; }
-.callout[data-callout="danger"], .callout[data-callout="error"] { --callout-color: 255, 107, 107; }
-.callout[data-callout="bug"] { --callout-color: 238, 130, 180; }
-.callout[data-callout="example"] { --callout-color: 255, 169, 77; }
-.callout[data-callout="quote"], .callout[data-callout="cite"] { --callout-color: 132, 148, 171; }
+.callout[data-callout="note"], .callout[data-callout="info"] { --callout-color: var(--frost2_x); }
+.callout[data-callout="abstract"], .callout[data-callout="summary"], .callout[data-callout="tldr"] { --callout-color: var(--frost0_x); }
+.callout[data-callout="todo"] { --callout-color: var(--purple_x); }
+.callout[data-callout="tip"], .callout[data-callout="hint"], .callout[data-callout="important"] { --callout-color: var(--green_x); }
+.callout[data-callout="success"], .callout[data-callout="check"], .callout[data-callout="done"] { --callout-color: var(--green_x); }
+.callout[data-callout="question"], .callout[data-callout="help"], .callout[data-callout="faq"] { --callout-color: var(--frost0_x); }
+.callout[data-callout="warning"], .callout[data-callout="caution"], .callout[data-callout="attention"] { --callout-color: var(--yellow_x); }
+.callout[data-callout="failure"], .callout[data-callout="fail"], .callout[data-callout="missing"] { --callout-color: var(--red_x); }
+.callout[data-callout="danger"], .callout[data-callout="error"] { --callout-color: var(--red_x); }
+.callout[data-callout="bug"] { --callout-color: var(--red_x); }
+.callout[data-callout="example"] { --callout-color: var(--orange_x); }
+.callout[data-callout="quote"], .callout[data-callout="cite"] { --callout-color: 102, 102, 102; }
 
 .callout-title {
 	font-weight: 600;
