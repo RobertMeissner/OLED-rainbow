@@ -30,9 +30,9 @@ settings:
     -
         id: oled-callout-opacity
         title: Callout fill strength
-        description: Fill opacity of the colored callout block (100% = solid)
+        description: Fill opacity of the callout block (100% = solid, like Vanilla AMOLED)
         type: variable-number-slider
-        default: 40
+        default: 100
         min: 0
         max: 100
         step: 1
@@ -373,11 +373,18 @@ body {
 
 @container rainbow-folder style(--rainbow-index: 19) { .nav-folder > .nav-folder-title { --folder-accent: var(--rainbow-19); } }
 
-/* Callouts: filled blocks with the Vanilla AMOLED (nord) colors */
+/* Callouts: solid filled blocks with the Vanilla AMOLED (nord) colors */
 .callout {
-	background-color: rgb(var(--callout-color), var(--oled-callout-opacity, 40%));
-	border: 1px solid rgb(var(--callout-color), 45%);
-	border-left: 3px solid rgb(var(--callout-color));
+	background-color: rgb(var(--callout-color), var(--oled-callout-opacity, 100%));
+	border: none;
+}
+
+.callout-title {
+	color: var(--text-normal);
+}
+
+.callout-icon, .callout-title-icon {
+	color: rgb(var(--callout-color));
 }
 
 .callout[data-callout="note"], .callout[data-callout="info"] { --callout-color: var(--frost2-x); }
@@ -395,6 +402,10 @@ body {
 
 .callout-title {
 	font-weight: 600;
+}
+
+.callout-content {
+	color: var(--text-normal);
 }
 
 /* Selection stays visible on black */
