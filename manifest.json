@@ -3,5 +3,6 @@
 	"version": "0.1.0",
 	"minAppVersion": "1.10.6",
 	"author": "Robert Meissner",
-	"authorUrl": "https://github.com/RobertMeissner"
+	"authorUrl": "https://github.com/RobertMeissner",
+	"description": "Pitch-black OLED theme: Pure OLED Rainbow surfaces and sidebar with Vanilla AMOLED (nord) heading colors and default Obsidian callouts. Inspired by Pure OLED Rainbow (https://community.obsidian.md/themes/pure-oled-rainbow) and Vanilla AMOLED Color (https://community.obsidian.md/themes/vanilla-amoled-color)."
 }

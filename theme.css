@@ -239,6 +239,13 @@ svg * {
 	box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover);
 }
 
+/* Sidebar and file tree share the pitch-black view background */
+.workspace-sidedock,
+.workspace-sidedock .workspace-leaf-content,
+.nav-files-container {
+	background-color: var(--background-primary);
+}
+
 /* Callouts: left to Obsidian's defaults, like Vanilla AMOLED */
 
 /* Selection stays visible on black */
