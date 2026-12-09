@@ -8,6 +8,7 @@ Inspired by the pitch black of OLED themes and the meaningful, per-type coloring
 
 - True black (`#000000`) editor background for deep contrast on OLED displays
 - Near-white body text with muted/faint steps for hierarchy only
+- Rainbow headings: one bright, high-contrast hue per heading level (H1 red → H6 purple) on black
 - A single blue accent for links, interactive elements, and tags
 - Callouts colored by meaning: blue notes, green tips/success, amber warnings, red danger/failure, etc., as a translucent wash with a colored edge on black
 - Syntax highlighting with a restrained, readable palette on black
