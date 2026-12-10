@@ -56,6 +56,7 @@ body {
 	--tag-padding-x: 0.5em;
 	--tag-padding-y: 0.1em;
 	--radio-radius: 50%;
+	--checkbox-radius: 4px;
 
 	/* Sharp corners, kept from the template */
 	--radius-s: 0px;
