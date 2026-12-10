@@ -33,13 +33,6 @@ settings:
         description: Shows the left icon ribbon (hidden by default)
         type: class-toggle
         default: false
-    -
-        id: oled-rounded-corners
-        title: Rounded corners
-        description: Softens the sharp OLED edges
-        type: class-toggle
-        default: false
-
 */
 
 body {
@@ -57,16 +50,6 @@ body {
 	--tag-padding-y: 0.1em;
 	--radio-radius: 50%;
 	--checkbox-radius: 4px;
-
-	/* Sharp corners, kept from the template */
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
 }
 
 body.theme-dark {
@@ -403,15 +386,4 @@ body:not(.oled-show-ribbon) .workspace-ribbon {
 	display: none;
 }
 
-/* Optional softening of the sharp edges via Style Settings toggle */
-body.oled-rounded-corners {
-	--radius-s: 4px;
-	--radius-m: 8px;
-	--radius-l: 12px;
-	--input-radius: 6px;
-	--tab-radius-active: 6px;
-	--checkbox-radius: 4px;
-	--toggle-radius: 10px;
-	--toggle-thumb-radius: 8px;
-	--slider-thumb-radius: 50%;
-}
+
