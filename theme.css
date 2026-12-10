@@ -43,7 +43,35 @@ settings:
 */
 
 body {
-	/* Palette (Pure OLED Rainbow) */
+	/* Structural, mode-independent */
+	--h1-weight: 700;
+	--h2-weight: 700;
+	--h3-weight: 600;
+	--h4-weight: 600;
+	--h5-weight: 600;
+	--h6-weight: 600;
+	--bold-weight: 700;
+	--tag-border-width: 1px;
+	--tag-radius: 4px;
+	--tag-padding-x: 0.5em;
+	--tag-padding-y: 0.1em;
+	--radio-radius: 50%;
+
+	/* Sharp corners, kept from the template */
+	--radius-s: 0px;
+	--radius-m: 0px;
+	--radius-l: 0px;
+	--input-radius: 0px;
+	--tab-radius-active: 0px;
+	--toggle-radius: 0px;
+	--toggle-thumb-radius: 0px;
+	--slider-thumb-radius: 0px;
+}
+
+body.theme-dark {
+	color-scheme: dark;
+
+	/* Palette (Pure OLED Rainbow, dark) */
 	--color-red: #ff929f;
 	--color-orange: #f5b780;
 	--color-yellow: #e8d58e;
@@ -53,7 +81,7 @@ body {
 	--color-purple: #c4afff;
 	--color-pink: #eeb0d5;
 
-	/* Surfaces: true black everywhere; edges come from borders only (Pure OLED Rainbow) */
+	/* Surfaces: true black everywhere; edges come from borders only */
 	--background-primary: #000;
 	--background-primary-alt: #000;
 	--background-secondary: #000;
@@ -69,7 +97,7 @@ body {
 	--interactive-normal: #000;
 	--interactive-hover: #000;
 
-	/* Text (Pure OLED Rainbow) */
+	/* Text */
 	--text-normal: #e5eaf3;
 	--text-muted: #acb8cb;
 	--text-faint: #8494ab;
@@ -100,33 +128,22 @@ body {
 	--h4-color: var(--purple);
 	--h5-color: var(--frost0);
 	--h6-color: var(--frost2);
-	--h1-weight: 700;
-	--h2-weight: 700;
-	--h3-weight: 600;
-	--h4-weight: 600;
-	--h5-weight: 600;
-	--h6-weight: 600;
 
 	/* Inline emphasis */
 	--bold-color: var(--color-pink);
-	--bold-weight: 700;
 	--italic-color: var(--color-orange);
 	--strikethrough-color: var(--text-muted);
 	--text-highlight-bg: color-mix(in srgb, var(--oled-highlight, #ffcd50) 28%, transparent);
 
-	/* Tags: outlined on black (Pure OLED Rainbow) */
+	/* Tags: outlined on black */
 	--tag-color: var(--color-purple);
 	--tag-color-hover: var(--color-pink);
 	--tag-background: #000;
 	--tag-background-hover: #000;
 	--tag-border-color: #293344;
 	--tag-border-color-hover: var(--color-purple);
-	--tag-border-width: 1px;
-	--tag-radius: 4px;
-	--tag-padding-x: 0.5em;
-	--tag-padding-y: 0.1em;
 
-	/* Sidebar and chrome (Pure OLED Rainbow) */
+	/* Sidebar and chrome */
 	--nav-item-color: var(--text-muted);
 	--nav-item-color-hover: var(--color-cyan);
 	--nav-item-color-active: var(--color-blue);
@@ -188,17 +205,145 @@ body {
 	--checkbox-color: var(--color-blue);
 	--checkbox-border-color: var(--text-faint);
 	--checkbox-border-color-hover: var(--text-muted);
-	--radio-radius: 50%;
+}
 
-	/* Sharp corners, kept from the template */
-	--radius-s: 0px;
-	--radius-m: 0px;
-	--radius-l: 0px;
-	--input-radius: 0px;
-	--tab-radius-active: 0px;
-	--toggle-radius: 0px;
-	--toggle-thumb-radius: 0px;
-	--slider-thumb-radius: 0px;
+body.theme-light {
+	color-scheme: light;
+
+	/* Palette (Pure OLED Rainbow, light) */
+	--color-red: #b52c46;
+	--color-orange: #995017;
+	--color-yellow: #80620c;
+	--color-green: #287545;
+	--color-cyan: #087681;
+	--color-blue: #285fbd;
+	--color-purple: #7046b5;
+	--color-pink: #a73578;
+
+	/* Surfaces: pure white everywhere; edges come from borders only */
+	--background-primary: #fff;
+	--background-primary-alt: #fff;
+	--background-secondary: #fff;
+	--background-secondary-alt: #fff;
+	--background-modifier-form-field: #fff;
+	--background-modifier-hover: #fff;
+	--background-modifier-active-hover: #fff;
+	--background-modifier-message: #fff;
+	--background-modifier-cover: rgb(255 255 255 / 80%);
+	--background-modifier-border: #d7deea;
+	--background-modifier-border-hover: #8090a8;
+	--background-modifier-border-focus: var(--color-blue);
+	--interactive-normal: #fff;
+	--interactive-hover: #fff;
+
+	/* Text */
+	--text-normal: #202939;
+	--text-muted: #536178;
+	--text-faint: #64728a;
+	--text-on-accent: #fff;
+	--text-error: var(--color-red);
+	--text-warning: var(--color-orange);
+	--text-success: var(--color-green);
+	--text-selection: #d8e8ff;
+	--caret-color: var(--color-blue);
+
+	/* One accent, used where interaction needs it */
+	--interactive-accent: var(--oled-accent, #285fbd);
+	--interactive-accent-hover: color-mix(in srgb, var(--oled-accent, #285fbd), #000 15%);
+	--text-accent: var(--oled-accent, #285fbd);
+	--text-accent-hover: color-mix(in srgb, var(--oled-accent, #285fbd), #000 15%);
+
+	/* Headings: Vanilla AMOLED (nord) colors, darkened for white */
+	--red: #b52c46;
+	--orange: #995017;
+	--yellow: #80620c;
+	--green: #287545;
+	--purple: #7046b5;
+	--frost0: #087681;
+	--frost2: #285fbd;
+	--h1-color: var(--red);
+	--h2-color: var(--yellow);
+	--h3-color: var(--green);
+	--h4-color: var(--purple);
+	--h5-color: var(--frost0);
+	--h6-color: var(--frost2);
+
+	/* Inline emphasis */
+	--bold-color: var(--color-pink);
+	--italic-color: var(--color-orange);
+	--strikethrough-color: var(--text-muted);
+	--text-highlight-bg: color-mix(in srgb, var(--oled-highlight, #ffcd50) 45%, transparent);
+
+	/* Tags: outlined on white */
+	--tag-color: var(--color-purple);
+	--tag-color-hover: var(--color-pink);
+	--tag-background: #fff;
+	--tag-background-hover: #fff;
+	--tag-border-color: #d7deea;
+	--tag-border-color-hover: var(--color-purple);
+
+	/* Sidebar and chrome */
+	--nav-item-color: var(--text-muted);
+	--nav-item-color-hover: var(--color-cyan);
+	--nav-item-color-active: var(--color-blue);
+	--nav-item-color-selected: var(--color-blue);
+	--nav-item-color-highlighted: var(--color-pink);
+	--nav-item-background-hover: #fff;
+	--nav-item-background-active: #fff;
+	--nav-item-background-selected: #fff;
+	--nav-heading-color: var(--color-purple);
+	--nav-heading-color-hover: var(--color-cyan);
+	--nav-indentation-guide-color: #d7deea;
+	--ribbon-background: #fff;
+	--ribbon-background-collapsed: #fff;
+	--icon-color: var(--text-muted);
+	--icon-color-hover: var(--color-cyan);
+	--icon-color-active: var(--color-blue);
+	--divider-color: #d7deea;
+	--divider-color-hover: var(--color-blue);
+	--status-bar-background: #fff;
+	--status-bar-border-color: #d7deea;
+	--status-bar-text-color: var(--text-muted);
+	--titlebar-background: #fff;
+	--titlebar-text-color: var(--text-muted);
+	--tab-container-background: #fff;
+	--tab-background-active: #fff;
+	--tab-divider-color: #d7deea;
+	--modal-background: #fff;
+	--modal-border-color: #d7deea;
+	--menu-background: #fff;
+	--prompt-background: #fff;
+	--prompt-border-color: #d7deea;
+	--search-result-background: #fff;
+	--code-background: #fff;
+	--blockquote-border-color: var(--color-purple);
+	--table-border-color: #d7deea;
+	--table-header-color: var(--color-cyan);
+	--hr-color: #d7deea;
+	--indentation-guide-color: #d7deea;
+	--scrollbar-bg: #fff;
+	--scrollbar-thumb-bg: #bac6d8;
+	--scrollbar-active-thumb-bg: #6c7a90;
+
+	/* Code */
+	--code-normal: var(--text-normal);
+	--code-comment: var(--text-faint);
+	--code-keyword: var(--color-purple);
+	--code-string: var(--color-green);
+	--code-number: var(--color-orange);
+	--code-constant: var(--color-orange);
+	--code-function: var(--color-blue);
+	--code-tag: var(--color-pink);
+	--code-property: var(--color-cyan);
+	--code-operator: var(--color-cyan);
+	--code-punctuation: var(--text-muted);
+	--code-variable: var(--text-normal);
+	--code-builtin: var(--color-orange);
+
+	/* UI controls */
+	--checkbox-color: var(--color-blue);
+	--checkbox-border-color: var(--text-faint);
+	--checkbox-border-color-hover: var(--text-muted);
 }
 
 .workspace-tab-header.is-active::before, .workspace-tab-header.is-active::after {
@@ -224,7 +369,7 @@ svg * {
 	margin: var(--size-2-1) calc(var(--size-2-1) * -1);
 }
 
-/* Hovered/selected items get a fine edge on the equal black surfaces (Pure OLED Rainbow) */
+/* Hovered/selected items get a fine edge on the equal surfaces */
 :is(
 	.nav-file-title:hover,
 	.nav-folder-title:hover,
@@ -238,7 +383,7 @@ svg * {
 	box-shadow: inset 0 0 0 1px var(--background-modifier-border-hover);
 }
 
-/* Sidebar and file tree share the pitch-black view background */
+/* Sidebar and file tree share the view background */
 .workspace-sidedock,
 .workspace-sidedock .workspace-leaf-content,
 .nav-files-container {
@@ -247,7 +392,7 @@ svg * {
 
 /* Callouts: left to Obsidian's defaults, like Vanilla AMOLED */
 
-/* Selection stays visible on black */
+/* Selection */
 ::selection {
 	background-color: var(--text-selection);
 }
