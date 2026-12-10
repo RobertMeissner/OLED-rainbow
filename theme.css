@@ -188,7 +188,6 @@ body {
 	--checkbox-color: var(--color-blue);
 	--checkbox-border-color: var(--text-faint);
 	--checkbox-border-color-hover: var(--text-muted);
-	--checkbox-radius: 0px;
 	--radio-radius: 50%;
 
 	/* Sharp corners, kept from the template */
