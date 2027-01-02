@@ -6,24 +6,24 @@ name: Automerge dependabot PRs
 # GitHub native auto-merge waits for branch protection checks.
 
 on:
-  pull_request_target:
-    branches:
-      - main
-      - master
+    pull_request_target:
+        branches:
+            - main
+            - master
 
 permissions:
-  contents: write
-  pull-requests: write
+    contents: write
+    pull-requests: write
 
 jobs:
-  automerge:
-    runs-on: ubuntu-latest
-    name: Automerge
-    if: github.actor == 'dependabot[bot]'
+    automerge:
+        runs-on: ubuntu-latest
+        name: Automerge
+        if: github.actor == 'dependabot[bot]'
 
-    steps:
-      - name: Enable auto-merge (squash, delete branch)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh pr merge "${{ github.event.pull_request.number }}" --auto --squash --delete-branch
+        steps:
+            - name: Enable auto-merge (squash, delete branch)
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  gh pr merge "${{ github.event.pull_request.number }}" --auto --squash --delete-branch
